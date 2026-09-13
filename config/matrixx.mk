@@ -157,6 +157,7 @@ PRODUCT_PACKAGES += \
     NOSAtmosphereEffect \
     OmniJaws \
     OmniStyle \
+    OptimizationEngine \
     MatrixxWalls \
     AxSandbox \
     AxThemeStore \
