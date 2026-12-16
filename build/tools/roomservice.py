@@ -23,6 +23,7 @@ import json
 import netrc
 import os
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -46,11 +47,6 @@ try:
 except:
     device = product
 
-if not depsonly:
-    print("Device %s not found. Attempting to retrieve device repository from Matrixx-Devices-Hub Github (http://github.com/Matrixx-Devices-Hub)." % device)
-
-repositories = []
-
 try:
     authtuple = netrc.netrc().authenticators("api.github.com")
 
@@ -66,9 +62,9 @@ def add_auth(githubreq):
     if githubauth:
         githubreq.add_header("Authorization","Basic %s" % githubauth)
 
-if not depsonly:
+def search_public_repositories():
+    print("Device %s not found. Attempting to retrieve device repository from Matrixx-Devices-Hub Github (http://github.com/Matrixx-Devices-Hub)." % device)
     githubreq = urllib.request.Request("https://api.github.com/search/repositories?q=%s+user:Madara273+in:name+fork:true" % device)
-
     add_auth(githubreq)
     try:
         result = json.loads(urllib.request.urlopen(githubreq, timeout=10).read().decode())
@@ -78,8 +74,7 @@ if not depsonly:
     except ValueError:
         print("Failed to parse return data from GitHub")
         sys.exit(1)
-    for res in result.get('items', []):
-        repositories.append(res)
+    return result.get('items', [])
 
 local_manifests = r'.repo/local_manifests'
 if not os.path.exists(local_manifests): os.makedirs(local_manifests)
@@ -120,18 +115,25 @@ def get_manifest_path():
         return ".repo/manifests/{}".format(m.find("include").get("name"))
 
 def get_from_manifest(devicename):
+    name_pattern = re.compile(r"device_.*_%s$" % re.escape(devicename))
     for path in glob.glob(".repo/local_manifests/*.xml"):
         try:
-            lm = ElementTree.parse(path)
-            lm = lm.getroot()
-        except:
-            lm = ElementTree.Element("manifest")
+            manifest = ElementTree.parse(path)
+        except (OSError, ElementTree.ParseError):
+            continue
+        for project in manifest.findall("project"):
+            if name_pattern.search(project.get("name", "")):
+                return project.get("path")
 
-        for localpath in lm.findall("project"):
-            if re.search("device_.*_%s$" % device, localpath.get("name")):
-                return localpath.get("path")
-
-    return None
+    # Repo resolves manifest includes and enabled groups without GitHub discovery.
+    # This covers private devices whose manifest remotes use SSH.
+    try:
+        projects = subprocess.check_output(["repo", "list", "--all", "--path-only"], text=True)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    path_pattern = re.compile(r"device/[^/]+/%s" % re.escape(devicename))
+    paths = [path for path in projects.splitlines() if path_pattern.fullmatch(path)]
+    return paths[0] if len(paths) == 1 else None
 
 def is_in_manifest(projectpath):
     for path in glob.glob(".repo/local_manifests/*.xml"):
@@ -301,17 +303,19 @@ def get_default_or_fallback_revision(repo_name):
 
     return default_revision
 
-if depsonly:
-    repo_path = get_from_manifest(device)
-    if repo_path:
-        fetch_dependencies(repo_path)
-    else:
-        print("Trying dependencies-only mode on a non-existing device tree?")
+repo_path = get_from_manifest(device)
+if repo_path:
+    if not dryrun and not os.path.isfile(os.path.join(repo_path, "AndroidProducts.mk")):
+        subprocess.run(["repo", "sync", "--force-sync", repo_path], check=True)
+    fetch_dependencies(repo_path)
+    sys.exit()
 
+if depsonly:
+    print("Trying dependencies-only mode on a non-existing device tree?")
     sys.exit()
 
 else:
-    for repository in repositories:
+    for repository in search_public_repositories():
         repo_name = repository['name']
         if re.match(r"^device_[^_]*_" + device + "$", repo_name):
             print("Found repository: %s" % repository['name'])
@@ -329,9 +333,10 @@ else:
             device_repository = {'repository':repo_name,'target_path':repo_path,'branch':revision}
             add_to_manifest([device_repository])
 
-            print("Syncing repository to retrieve project.")
-            os.system('repo sync --force-sync %s' % repo_path)
-            print("Repository synced!")
+            if not dryrun:
+                print("Syncing repository to retrieve project.")
+                subprocess.run(["repo", "sync", "--force-sync", repo_path], check=True)
+                print("Repository synced!")
 
             fetch_dependencies(repo_path)
             print("Done")
