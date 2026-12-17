@@ -2,6 +2,10 @@
 on init
     export TERMINFO /system_ext/etc/terminfo
 
+# Switch back to Launcher3 before the framework reads a saved Pixel Launcher selection.
+on post-fs-data && property:ro.matrixx.pixel_launcher=false
+    setprop persist.sys.default_launcher 0
+
 # bugreport is triggered by holding down volume down, volume up and power
 service lineage-bugreport /system/bin/dumpstate -d -p -z
     socket dumpstate stream 0660 shell log

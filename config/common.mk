@@ -340,6 +340,7 @@ $(call inherit-product, vendor/pixel/themepicker/products/themepicker.mk)
 # Pixel Launcher
 ifeq ($(TARGET_INCLUDE_PIXEL_LAUNCHER),true)
 $(call inherit-product, vendor/pixel/launcher/products/launcher.mk)
+PRODUCT_PACKAGES += PixelLauncherOverlayCustom
 endif
 
 # Don't dexpreopt prebuilts. (For GMS).
@@ -347,9 +348,6 @@ DONT_DEXPREOPT_PREBUILTS := true
 endif
 
 # Custom Overlays
-PRODUCT_PACKAGES += \
-    PixelLauncherOverlayCustom
-
 ifeq ($(WITH_GMS),true)
 PRODUCT_PACKAGES += \
     SettingsOverlayPixelThemePicker
