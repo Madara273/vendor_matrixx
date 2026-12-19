@@ -140,6 +140,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     framework_compatibility_matrix.lineage.xml
 
+# Skip AppDataBackup on Pixel devices
+ifeq ($(filter Google google,$(PRODUCT_MANUFACTURER)),)
+PRODUCT_PACKAGES += \
+    AppDataBackup
+endif
+
 # Lineage packages
 ifeq ($(PRODUCT_IS_ATV),)
 PRODUCT_PACKAGES += \
