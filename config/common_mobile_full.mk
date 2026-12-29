@@ -5,15 +5,15 @@ PRODUCT_SIZE := full
 
 PRODUCT_PACKAGES += \
     Profiles \
-    Seedvault
+    Seedvault \
+    Twelve
 
 ifneq ($(WITH_GMS), true)
 # Apps
 PRODUCT_PACKAGES += \
     Camelot \
     Etar \
-    Recorder \
-    Twelve
+    Recorder
 endif
 
 ifneq ($(PRODUCT_NO_CAMERA),true)
