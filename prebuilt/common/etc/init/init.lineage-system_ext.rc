@@ -6,6 +6,12 @@ on init
 on post-fs-data && property:ro.matrixx.pixel_launcher=false
     setprop persist.sys.default_launcher 0
 
+# Refuse new USB devices while the screen is locked. The second property tells
+# the framework that the kernel has taken over the value.
+on property:sys.usb.deny_new=*
+    write /proc/sys/kernel/deny_new_usb2 ${sys.usb.deny_new}
+    setprop sys.usb.deny_new.applied ${sys.usb.deny_new}
+
 # bugreport is triggered by holding down volume down, volume up and power
 service lineage-bugreport /system/bin/dumpstate -d -p -z
     socket dumpstate stream 0660 shell log
