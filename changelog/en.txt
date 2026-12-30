@@ -1,0 +1,19 @@
+• New boot animation: a pixel rain that turns into the Matrixx logo
+• The menu of a home screen icon no longer covers the icon
+• Icons stretch over the grid cells right after a long press
+• The confirmation of a power off or restart can be turned off in Miscellaneous
+• The power menu is translated into Ukrainian
+• The look stays the same when the wallpaper colors are turned off
+• Gradients of the tiles and sliders are visible and cover the whole tile
+• The Play Integrity Fix and TrickyStore switches really turn them off
+• Settings that did nothing are gone from Matrixx Lab
+• Fingerprint icons and animations are chosen in one place, AX Theme Store
+• System update from a file on the phone, with a pause and a result after the restart
+• Tiles with a soft rim that follows the wallpaper
+• New tile shapes, colors and smoother resizing
+• The player opens from the media card
+• USB can be blocked while the phone is locked
+• More protection for a locked phone
+• CRT animation when the screen turns off
+• Completed Ukrainian translation
+• Kernel based on Linux 7.4

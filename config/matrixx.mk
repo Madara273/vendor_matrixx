@@ -158,6 +158,7 @@ PRODUCT_PACKAGES += \
     OmniJaws \
     OmniStyle \
     OptimizationEngine \
+    MatrixxUpdate \
     MatrixxWalls \
     AxSandbox \
     AxThemeStore \

@@ -20,6 +20,9 @@ MATRIXX_VERSION := Matrixx-v$(MATRIXX_BASE_VERSION)-$(MATRIXX_CODENAME)-$(MATRIX
 # Display version
 MATRIXX_DISPLAY_VERSION := v$(MATRIXX_BASE_VERSION)-$(MATRIXX_CODENAME)
 
+# The update archive carries these texts, the updater shows them
+OTA_CHANGELOG_DIR := vendor/matrixx/changelog
+
 # Matrixx version properties
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.matrixx.build.version=$(MATRIXX_VERSION) \
