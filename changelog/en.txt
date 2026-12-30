@@ -1,4 +1,5 @@
 • New boot animation: a pixel rain that turns into the Matrixx logo
+• New default wallpaper with mountains, and one more in metal
 • The menu of a home screen icon no longer covers the icon
 • Icons stretch over the grid cells right after a long press
 • The confirmation of a power off or restart can be turned off in Miscellaneous
