@@ -16,4 +16,3 @@
 • More protection for a locked phone
 • CRT animation when the screen turns off
 • Completed Ukrainian translation
-• Kernel based on Linux 7.4
