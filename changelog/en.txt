@@ -1,3 +1,8 @@
+• The dynamic island grows out of the camera and is on by default
+• New player of the island: from edge to edge and thinner
+• Screen recording menu of the island: state, time and stop in one row
+• The progress indicator runs around the island, not only around the camera
+• The lyrics in the status bar disappear when the music stops
 • New boot animation: a pixel rain that turns into the Matrixx logo
 • New default wallpaper with mountains, and one more in metal
 • New player in the control center: it keeps the last song, shows the progress and has two looks
