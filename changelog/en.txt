@@ -7,7 +7,7 @@
 • The progress indicator runs around the island, not only around the camera
 • The lyrics in the status bar disappear when the music stops
 • New boot animation: a pixel rain that turns into the Matrixx logo
-• New default wallpaper with mountains, and one more in metal
+• New default wallpaper with the metal logo, and one more with mountains
 • New player in the control center: it keeps the last song, shows the progress and has two looks
 • The menu of a home screen icon no longer covers the icon
 • Icons stretch over the grid cells right after a long press
