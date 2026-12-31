@@ -1,3 +1,8 @@
+• Matrixx Lab in a new look: handier sliders, one color picker and flowing rims
+• New About phone page: your wallpaper, the Matrixx animation and more details about the device
+• The app drawer can have the same glass as the menu of an icon. It is turned on in the settings of the home screen
+• The glass of menus and dialogs is set for the dark and the light theme on its own
+• The search bar and icons no longer show up sharp through the Info panel
 • New settings of the home screen: a steel ring shows the real home screen and app drawer
 • Turning the ring changes the numbers, the result is seen at once
 • The parts of the settings unfold downwards, the tabs follow a swipe, the last change can be undone
