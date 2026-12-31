@@ -2,9 +2,9 @@ PRODUCT_VERSION_MAJOR = 16.2
 PRODUCT_VERSION_MINOR = 0
 
 # Increase Matrixx Version with each major release.
-MATRIXX_BASE_VERSION := 12.9.0.1
+MATRIXX_BASE_VERSION := 12.10
 
-MATRIXX_CODENAME := Phoenix
+MATRIXX_CODENAME := Graphite
 
 MATRIXX_BUILD_TYPE := $(shell vendor/matrixx/build/verifykeys.sh $(DEFAULT_SYSTEM_DEV_CERTIFICATE))
 
