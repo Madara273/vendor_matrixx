@@ -1,3 +1,6 @@
+• New settings of the home screen: a steel ring shows the real home screen and app drawer
+• Turning the ring changes the numbers, the result is seen at once
+• The parts of the settings unfold downwards, the tabs follow a swipe, the last change can be undone
 • The dynamic island grows out of the camera and is on by default
 • New player of the island: from edge to edge and thinner
 • Screen recording menu of the island: state, time and stop in one row
