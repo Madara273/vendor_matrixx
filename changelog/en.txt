@@ -1,3 +1,7 @@
+• The player, brightness and volume of the control center can be moved, removed and added like tiles
+• Each slider is on its own: side by side, one under another or between the tiles, half a row or a whole one
+• The shade on the lock screen looks the same as on an unlocked phone
+• Wide tiles of the classic style are as high as the round ones and have a name below
 • Matrixx Lab in a new look: handier sliders, one color picker and cards with soft edges
 • The best wallpaper color is chosen on its own, a few more good ones are next to it
 • Dialogs, pop-up messages and the Info panel have a soft edge like active tiles, their surface stays solid. It can be turned off in System blur
