@@ -1,9 +1,12 @@
-• Matrixx Lab in a new look: handier sliders, one color picker and flowing rims
+• Matrixx Lab in a new look: handier sliders, one color picker and cards with soft edges
+• The best wallpaper color is chosen on its own, a few more good ones are next to it
+• Dialogs, pop-up messages and the Info panel have a soft edge like active tiles, their surface stays solid. It can be turned off in System blur
 • New About phone page: your wallpaper, the Matrixx animation and more details about the device
-• The app drawer can have the same glass as the menu of an icon. It is turned on in the settings of the home screen
-• The glass of menus and dialogs is set for the dark and the light theme on its own
+• The app drawer can have the same glass as the menu of an icon. It is turned on in the settings of the home screen and no longer has a frame around the screen
+• The glass of menus is set for the dark and the light theme on its own
 • The search bar and icons no longer show up sharp through the Info panel
 • New settings of the home screen: a steel ring shows the real home screen and app drawer
+• The battery bar rests between its moves while charging and puts less load on the phone
 • Turning the ring changes the numbers, the result is seen at once
 • The parts of the settings unfold downwards, the tabs follow a swipe, the last change can be undone
 • The dynamic island grows out of the camera and is on by default
@@ -24,7 +27,7 @@
 • Settings that did nothing are gone from Matrixx Lab
 • Fingerprint icons and animations are chosen in one place, AX Theme Store
 • System update from a file on the phone, with a pause and a result after the restart
-• Tiles with a soft rim that follows the wallpaper
+• Tiles with a soft edge that fades into the tile
 • New tile shapes, colors and smoother resizing
 • The player opens from the media card
 • USB can be blocked while the phone is locked
