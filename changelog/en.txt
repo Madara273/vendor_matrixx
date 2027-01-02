@@ -1,3 +1,5 @@
+• The player in the shade and on the lock screen has a new look: cover, thin progress line and time
+• The tiles in the shade are evenly spaced
 • The player, brightness and volume of the control center can be moved, removed and added like tiles
 • Each slider is on its own: side by side, one under another or between the tiles, half a row or a whole one
 • The shade on the lock screen looks the same as on an unlocked phone
